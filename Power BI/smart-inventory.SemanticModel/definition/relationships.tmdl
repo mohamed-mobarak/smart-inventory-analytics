@@ -1,0 +1,24 @@
+relationship 391f0f82-862d-499c-945d-059ba17bc1f4
+	fromColumn: 'smart_inventory fact_inventory_daily'.date_key
+	toColumn: 'smart_inventory dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship a1bb4039-89a2-470d-bab8-0467c5e29af6
+	fromColumn: 'smart_inventory fact_inventory_daily'.sku_key
+	toColumn: 'smart_inventory dim_sku'.sku_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 222518d3-cee1-424c-87bd-dfa5fa7fa12e
+	fromColumn: 'smart_inventory fact_inventory_daily'.supplier_key
+	toColumn: 'smart_inventory dim_supplier'.supplier_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship a6b67064-0a26-46af-9034-0ac41f577e29
+	fromColumn: 'smart_inventory fact_inventory_daily'.warehouse_key
+	toColumn: 'smart_inventory dim_warehouse'.warehouse_key
+
+	annotation PBI_IsFromSource = FS
+

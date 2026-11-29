@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 48.2695984526192
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 765.19623040803231,
+            "y": 216.63348896818624
+          },
+          "nodeIndex": "smart_inventory dim_date",
+          "nodeLineageTag": "915016dc-36de-41a1-952f-096cf181d363",
+          "size": {
+            "height": 300,
+            "width": 314
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 354.68606267140763,
+            "y": 577.46552116749479
+          },
+          "nodeIndex": "smart_inventory dim_sku",
+          "nodeLineageTag": "82b767ec-ac98-45cb-8292-4d2b452e3eca",
+          "size": {
+            "height": 145,
+            "width": 335
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 294.95423551426967
+          },
+          "nodeIndex": "smart_inventory dim_supplier",
+          "nodeLineageTag": "1e6d0065-4947-4df1-8fed-ebaa899fd902",
+          "size": {
+            "height": 145,
+            "width": 284
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 342.56299498207659,
+            "y": 0
+          },
+          "nodeIndex": "smart_inventory dim_warehouse",
+          "nodeLineageTag": "e96482e3-9c67-4799-8fe8-da0db20ca0e8",
+          "size": {
+            "height": 145,
+            "width": 347
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 331.58601778619482,
+            "y": 217.4896181482801
+          },
+          "nodeIndex": "smart_inventory fact_inventory_daily",
+          "nodeLineageTag": "4aba56e4-ac6b-48cb-a490-4fb9e40be6c0",
+          "size": {
+            "height": 300,
+            "width": 340
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1129.1962304080323,
+            "y": 297.23276058374739
+          },
+          "nodeIndex": "Risk Class",
+          "nodeLineageTag": "6eba6473-9463-4dba-a9ba-e4b24e3aad20",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 79.55318203769987,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

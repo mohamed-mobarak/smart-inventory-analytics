@@ -1,0 +1,31 @@
+table 'smart_inventory dim_supplier'
+	lineageTag: 1e6d0065-4947-4df1-8fed-ebaa899fd902
+
+	column supplier_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d81589db-a1d7-4101-98cc-9254f08b99c0
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_id
+		dataType: string
+		lineageTag: 8486f290-ca81-4d85-933b-a1f501307a64
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'smart_inventory dim_supplier' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "smart_inventory", [ReturnSingleDatabase=true]),
+				    smart_inventory_dim_supplier = Source{[Schema="smart_inventory",Item="dim_supplier"]}[Data]
+				in
+				    smart_inventory_dim_supplier
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,583 @@
+table 'smart_inventory dim_date'
+	lineageTag: 915016dc-36de-41a1-952f-096cf181d363
+	dataCategory: Time
+
+	measure 'Total Units Sold' = SUM('smart_inventory fact_inventory_daily'[units_sold])
+		formatString: 0
+		lineageTag: 15b9f8e0-2eb4-44d7-8d5c-146d22f692f7
+
+	measure 'Total Inventory Units' = SUM('smart_inventory fact_inventory_daily'[inventory_level] )
+		formatString: 0
+		lineageTag: 14bdc66e-9b5a-4ed7-acc7-80b83366954b
+
+	measure 'Total Sales Value' =
+			SUMX(
+			    'smart_inventory fact_inventory_daily',
+			    'smart_inventory fact_inventory_daily'[units_sold]
+			        * 'smart_inventory fact_inventory_daily'[unit_price]
+			)
+		formatString: #,0
+		lineageTag: 4ffe02a0-5bcb-4610-9d54-0e8c6de3c470
+
+	measure 'Total Gross Profit' =
+			
+			SUMX(
+			    'smart_inventory fact_inventory_daily',
+			    'smart_inventory fact_inventory_daily'[units_sold]
+			    * (
+			        'smart_inventory fact_inventory_daily'[unit_price]
+			        - 'smart_inventory fact_inventory_daily'[unit_cost]
+			    )
+			)
+		formatString: #,0
+		lineageTag: 9b4a8907-2497-4ac3-b6c2-0a1aa450b4c7
+
+	measure 'Total Reorder Risk Records' =
+			
+			CALCULATE(
+			    COUNTROWS( 'smart_inventory fact_inventory_daily'),
+			    FILTER(
+			        'smart_inventory fact_inventory_daily',
+			        'smart_inventory fact_inventory_daily'[inventory_level]
+			        <= 'smart_inventory fact_inventory_daily'[reorder_point]
+			    )
+			)
+		formatString: 0
+		lineageTag: 68ca6372-4347-4fdd-bbd3-812b85b4f109
+
+	measure 'Total Inventory Value' =
+			
+			VAR LatestDate =
+			    MAXX (
+			        ALLSELECTED ( 'smart_inventory dim_date' ),
+			        'smart_inventory dim_date'[date]
+			    )
+			RETURN
+			    CALCULATE (
+			        SUMX (
+			            'smart_inventory fact_inventory_daily',
+			            'smart_inventory fact_inventory_daily'[inventory_level]
+			                * 'smart_inventory fact_inventory_daily'[unit_cost]
+			        ),
+			        REMOVEFILTERS ( 'smart_inventory dim_date' ),
+			        'smart_inventory dim_date'[date] = LatestDate
+			    )
+		formatString: #,0
+		lineageTag: 77969b82-9f5a-4216-a89e-43b2e8c45465
+
+	measure 'Reorder Risk Rate' =
+			
+			DIVIDE (
+			   [Total Reorder Risk Records],
+			   COUNTROWS ( 'smart_inventory fact_inventory_daily' ),
+			   0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 674f14da-635e-47d8-bc15-b6b52971173f
+
+	measure 'Forecast MAE' =
+			
+			AVERAGEX (
+			   'smart_inventory fact_inventory_daily',
+			   ABS (
+			      'smart_inventory fact_inventory_daily'[demand_forecast]
+			           -'smart_inventory fact_inventory_daily'[units_sold]
+			   )
+			)
+		formatString: 0.00
+		lineageTag: 84543675-cc58-4490-aa94-96e78e9fb072
+
+	measure 'Gross Margin %' =
+			
+			DIVIDE (
+			   [Total Gross Profit],
+			   [Total Sales Value],
+			   0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 886c5472-cd5e-4742-a257-a48d2342fd34
+
+	/// Latest date inside the current date selection; all 'current' inventory measures use it.
+	measure 'Latest Snapshot Date' = MAXX ( ALLSELECTED ( 'smart_inventory dim_date' ), 'smart_inventory dim_date'[date] )
+		formatString: dd mmm yyyy
+		displayFolder: 1 Inventory Snapshot
+		lineageTag: a6f2267d-44a7-4c8a-9e80-c12687c435b0
+
+	/// Units on hand at the latest snapshot in the selected range (not a sum of daily snapshots).
+	measure 'Current Inventory Units' =
+			VAR LatestDate = [Latest Snapshot Date]
+			RETURN
+			    CALCULATE (
+			        SUM ( 'smart_inventory fact_inventory_daily'[inventory_level] ),
+			        REMOVEFILTERS ( 'smart_inventory dim_date' ),
+			'smart_inventory dim_date'[date] = LatestDate
+			    )
+		formatString: #,0
+		displayFolder: 1 Inventory Snapshot
+		lineageTag: 84d735c1-42f2-4a13-991b-a3cb4e73f301
+
+	/// Inventory value at the last date of the current axis context (day or month). Use on trend visuals.
+	measure 'Inventory Value (Period End)' =
+			CALCULATE (
+			    SUMX ( 'smart_inventory fact_inventory_daily', 'smart_inventory fact_inventory_daily'[inventory_level] * 'smart_inventory fact_inventory_daily'[unit_cost] ),
+			    LASTDATE ( 'smart_inventory dim_date'[date] )
+			)
+		formatString: #,0
+		displayFolder: 1 Inventory Snapshot
+		lineageTag: d4e381db-73b0-4aa3-92e2-d20618b469f6
+
+	/// Inventory units at the last date of the current axis context. Use on trend visuals.
+	measure 'Inventory Units (Period End)' =
+			CALCULATE (
+			    SUM ( 'smart_inventory fact_inventory_daily'[inventory_level] ),
+			    LASTDATE ( 'smart_inventory dim_date'[date] )
+			)
+		formatString: #,0
+		displayFolder: 1 Inventory Snapshot
+		lineageTag: b5c181cf-bcce-4543-8a5d-01f15fe95f0b
+
+	/// Average of daily inventory value snapshots across the selected period.
+	measure 'Avg Inventory Value' = AVERAGEX ( VALUES ( 'smart_inventory dim_date'[date] ), [Inventory Value (Period End)] )
+		formatString: #,0
+		displayFolder: 1 Inventory Snapshot
+		lineageTag: 70ef75bf-4d41-4268-922f-96b660547346
+
+	/// Units Sold x Unit Cost for the selected period.
+	measure 'Total COGS' = SUMX ( 'smart_inventory fact_inventory_daily', 'smart_inventory fact_inventory_daily'[units_sold] * 'smart_inventory fact_inventory_daily'[unit_cost] )
+		formatString: #,0
+		displayFolder: 1 Inventory Snapshot
+		lineageTag: c763f7e5-d6f8-4985-bf88-f5a04ed64d5d
+
+	/// Period COGS / average daily inventory value over the same period (not annualised).
+	measure 'Inventory Turnover' = DIVIDE ( [Total COGS], [Avg Inventory Value] )
+		formatString: 0.00"x"
+		displayFolder: 1 Inventory Snapshot
+		lineageTag: 81e714b5-4698-44b8-a9af-5b0aff7a4384
+
+	/// Reorder point at the latest snapshot.
+	measure 'Reorder Point (Latest)' =
+			VAR LatestDate = [Latest Snapshot Date]
+			RETURN
+			    CALCULATE (
+			        SUM ( 'smart_inventory fact_inventory_daily'[reorder_point] ),
+			        REMOVEFILTERS ( 'smart_inventory dim_date' ),
+			'smart_inventory dim_date'[date] = LatestDate
+			    )
+		formatString: #,0
+		displayFolder: 2 Risk
+		lineageTag: 747b3b25-1dfb-465e-ab46-89622dc57308
+
+	/// Forecast daily demand at the latest snapshot.
+	measure 'Forecast Demand (Latest)' =
+			VAR LatestDate = [Latest Snapshot Date]
+			RETURN
+			    CALCULATE (
+			        SUM ( 'smart_inventory fact_inventory_daily'[demand_forecast] ),
+			        REMOVEFILTERS ( 'smart_inventory dim_date' ),
+			'smart_inventory dim_date'[date] = LatestDate
+			    )
+		formatString: #,0.0
+		displayFolder: 2 Risk
+		lineageTag: 47021f12-ad1b-4257-8042-b5cc385599e1
+
+	/// Latest inventory units / latest daily forecast demand (aggregate ratio, not an average of row ratios).
+	measure 'Days of Supply' = DIVIDE ( [Current Inventory Units], [Forecast Demand (Latest)] )
+		formatString: 0.0
+		displayFolder: 2 Risk
+		lineageTag: 96430fed-915b-44aa-a1f6-5c3252808cd3
+
+	/// SKU-warehouse positions at the latest snapshot.
+	measure 'Current Positions' =
+			VAR LatestDate = [Latest Snapshot Date]
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( 'smart_inventory fact_inventory_daily' ),
+			        REMOVEFILTERS ( 'smart_inventory dim_date' ),
+			'smart_inventory dim_date'[date] = LatestDate
+			    )
+		formatString: #,0
+		displayFolder: 2 Risk
+		lineageTag: ffea7e36-5083-430e-83d0-90afff8139df
+
+	/// SKU-warehouse positions at or below reorder point at the latest snapshot (Critical + High).
+	measure 'Current At-Risk Positions' =
+			VAR LatestDate = [Latest Snapshot Date]
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( 'smart_inventory fact_inventory_daily' ),
+			        'smart_inventory fact_inventory_daily'[risk_class] IN { "Critical", "High" },
+			        REMOVEFILTERS ( 'smart_inventory dim_date' ),
+			'smart_inventory dim_date'[date] = LatestDate
+			    )
+		formatString: #,0
+		displayFolder: 2 Risk
+		lineageTag: d74c873e-7f9e-4e9c-ae51-af64b169882f
+
+	/// Share of positions at or below reorder point at the latest snapshot.
+	measure 'Current Reorder Risk Rate' = DIVIDE ( [Current At-Risk Positions], [Current Positions] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Risk
+		lineageTag: 34d4d398-7467-45b2-a581-27b27545d7f9
+
+	/// Distinct SKUs with at least one warehouse at or below reorder point at the latest snapshot.
+	measure 'SKUs at Reorder Risk (Latest)' =
+			VAR LatestDate = [Latest Snapshot Date]
+			RETURN
+			    CALCULATE (
+			        DISTINCTCOUNT ( 'smart_inventory fact_inventory_daily'[sku_key] ),
+			        'smart_inventory fact_inventory_daily'[risk_class] IN { "Critical", "High" },
+			        REMOVEFILTERS ( 'smart_inventory dim_date' ),
+			'smart_inventory dim_date'[date] = LatestDate
+			    )
+		formatString: #,0
+		displayFolder: 2 Risk
+		lineageTag: e28d3128-b890-445c-aa36-0f9a2d842e5c
+
+	/// Units needed to bring every position back to its reorder point at the latest snapshot.
+	measure 'Reorder Shortfall Units' =
+			VAR LatestDate = [Latest Snapshot Date]
+			RETURN
+			    CALCULATE (
+			        SUMX ( 'smart_inventory fact_inventory_daily', MAX ( 'smart_inventory fact_inventory_daily'[reorder_point] - 'smart_inventory fact_inventory_daily'[inventory_level], 0 ) ),
+			        REMOVEFILTERS ( 'smart_inventory dim_date' ),
+			'smart_inventory dim_date'[date] = LatestDate
+			    )
+		formatString: #,0
+		displayFolder: 2 Risk
+		lineageTag: b3b30837-b0ea-47e5-b592-5e9b41375899
+
+	/// Reorder shortfall shown only for the 10 SKUs with the largest shortfall (blank hides the rest).
+	measure 'Shortfall Units (Top 10 SKUs)' =
+			VAR V = [Reorder Shortfall Units]
+			RETURN
+			    IF (
+			        V > 0
+			            && RANKX ( ALLSELECTED ( 'smart_inventory dim_sku'[sku_id] ), [Reorder Shortfall Units] ) <= 10,
+			        V
+			    )
+		formatString: #,0
+		displayFolder: 2 Risk
+		lineageTag: 5200c717-5703-4747-9811-d8e12ac2ccc1
+
+	/// Days of supply shown only for the 10 SKUs with the lowest coverage.
+	measure 'Days of Supply (Lowest 10 SKUs)' =
+			VAR V = [Days of Supply]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( V )
+			            && RANKX ( ALLSELECTED ( 'smart_inventory dim_sku'[sku_id] ), [Days of Supply], , ASC ) <= 10,
+			        V
+			    )
+		formatString: 0.0
+		displayFolder: 2 Risk
+		lineageTag: 2b4c2fd9-2cff-40e2-84e8-a83035cd0eaa
+
+	/// Analytical risk class of the selected SKU-warehouse position at the latest snapshot.
+	measure 'Risk Class (Latest)' =
+			VAR LatestDate = [Latest Snapshot Date]
+			RETURN
+			    CALCULATE (
+			        SELECTEDVALUE ( 'smart_inventory fact_inventory_daily'[risk_class] ),
+			        REMOVEFILTERS ( 'smart_inventory dim_date' ),
+			'smart_inventory dim_date'[date] = LatestDate
+			    )
+		displayFolder: 2 Risk
+		lineageTag: e941523c-be3a-474d-83d5-5d28e4ba8513
+
+	/// Count of SKU-warehouse positions in each risk class at the latest snapshot.
+	measure 'Positions by Risk Class' =
+			VAR LatestDate = [Latest Snapshot Date]
+			VAR Cls = SELECTEDVALUE ( 'Risk Class'[Risk Class] )
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( 'smart_inventory fact_inventory_daily' ),
+			        REMOVEFILTERS ( 'smart_inventory dim_date' ),
+			'smart_inventory dim_date'[date] = LatestDate,
+			        KEEPFILTERS ( FILTER ( ALL ( 'smart_inventory fact_inventory_daily'[risk_class] ), ISBLANK ( Cls ) || 'smart_inventory fact_inventory_daily'[risk_class] = Cls ) )
+			    )
+		formatString: #,0
+		displayFolder: 2 Risk
+		lineageTag: 6d128f46-7962-492b-978c-5898bc75f726
+
+	/// Hex colour driving conditional formatting by risk class.
+	measure 'Risk Color' =
+			VAR Cls = COALESCE ( SELECTEDVALUE ( 'Risk Class'[Risk Class] ), [Risk Class (Latest)] )
+			RETURN
+			    SWITCH (
+			        Cls,
+			        "Critical", "#D9534F",
+			        "High", "#E9A23B",
+			        "Medium", "#F3CF8A",
+			        "Healthy", "#18A999",
+			        "#718096"
+			    )
+		displayFolder: 2 Risk
+		lineageTag: 6352cd34-4707-4182-8f5a-8016c93137ff
+
+	/// 1 - WAPE: total absolute error / total actual units (volume-weighted, avoids averaging row percentages).
+	measure 'Forecast Accuracy' =
+			VAR AbsErr = SUMX ( 'smart_inventory fact_inventory_daily', ABS ( 'smart_inventory fact_inventory_daily'[demand_forecast] - 'smart_inventory fact_inventory_daily'[units_sold] ) )
+			RETURN
+			    1 - DIVIDE ( AbsErr, SUM ( 'smart_inventory fact_inventory_daily'[units_sold] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Forecast
+		lineageTag: 15787d72-ee40-4e42-b689-abc85866a1ef
+
+	/// (Forecast - Actual) / Actual. Positive = over-forecast, negative = under-forecast.
+	measure 'Forecast Bias %' =
+			DIVIDE (
+			    SUM ( 'smart_inventory fact_inventory_daily'[demand_forecast] ) - SUM ( 'smart_inventory fact_inventory_daily'[units_sold] ),
+			    SUM ( 'smart_inventory fact_inventory_daily'[units_sold] )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 3 Forecast
+		lineageTag: 949e92bb-bc0a-4bed-b43d-a8b2b87f01b3
+
+	/// Root mean squared error of daily forecast vs actual units; penalises large misses.
+	measure 'Forecast RMSE' =
+			SQRT (
+			    AVERAGEX ( 'smart_inventory fact_inventory_daily', ( 'smart_inventory fact_inventory_daily'[demand_forecast] - 'smart_inventory fact_inventory_daily'[units_sold] ) ^ 2 )
+			)
+		formatString: 0.00
+		displayFolder: 3 Forecast
+		lineageTag: d39f1578-7a75-4990-add6-c07f695f3346
+
+	/// Average of the supplier_lead_time_days attribute. Not a measure of delivery performance.
+	measure 'Avg Lead Time (Days)' = AVERAGE ( 'smart_inventory fact_inventory_daily'[supplier_lead_time_days] )
+		formatString: 0.0
+		displayFolder: 4 Supplier
+		lineageTag: 693661f4-d495-4509-8f47-7e81f6408b56
+
+	/// Distinct SKUs in the current filter context.
+	measure 'SKU Count' = DISTINCTCOUNT ( 'smart_inventory fact_inventory_daily'[sku_key] )
+		formatString: 0
+		displayFolder: 4 Supplier
+		lineageTag: 5f4a64a3-c266-4770-a4b9-15929c24a642
+
+	/// Distinct suppliers in the current filter context.
+	measure 'Supplier Count' = DISTINCTCOUNT ( 'smart_inventory fact_inventory_daily'[supplier_key] )
+		formatString: 0
+		displayFolder: 4 Supplier
+		lineageTag: 8276eacc-7141-48f6-bd58-b01e13bbb86e
+
+	/// Share of selected sales value contributed by the current supplier(s).
+	measure 'Sales Contribution %' =
+			DIVIDE (
+			    [Total Sales Value],
+			    CALCULATE ( [Total Sales Value], ALLSELECTED ( 'smart_inventory dim_supplier' ) )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Supplier
+		lineageTag: 93379c64-726a-4076-82e0-c42051f3e080
+
+	/// Change vs the previous month. Use with month on the axis/rows.
+	measure 'Sales Growth % (MoM)' =
+			VAR Prev = CALCULATE ( [Total Sales Value], DATEADD ( 'smart_inventory dim_date'[date], -1, MONTH ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Total Sales Value] - Prev, Prev ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Growth
+		lineageTag: 8d5d04c7-1075-44b6-abf6-3a2b2dcee964
+
+	/// Change vs the previous month. Use with month on the axis/rows.
+	measure 'Gross Profit Growth % (MoM)' =
+			VAR Prev = CALCULATE ( [Total Gross Profit], DATEADD ( 'smart_inventory dim_date'[date], -1, MONTH ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Total Gross Profit] - Prev, Prev ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Growth
+		lineageTag: 56f77617-cf19-451b-a3b2-0cec3656365e
+
+	/// Month-end inventory value vs previous month-end.
+	measure 'Inventory Value Change % (MoM)' =
+			VAR Prev = CALCULATE ( [Inventory Value (Period End)], DATEADD ( 'smart_inventory dim_date'[date], -1, MONTH ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Inventory Value (Period End)] - Prev, Prev ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Growth
+		lineageTag: 2dfe6e52-3928-4196-b81d-d2b607d67163
+
+	/// Dynamic text: warehouse with the highest sales value and its share.
+	measure 'Insight: Sales Leader' =
+			VAR Tbl = FILTER ( ADDCOLUMNS ( ALLSELECTED ( 'smart_inventory dim_warehouse'[warehouse_id] ), "@v", [Total Sales Value] ), NOT ISBLANK ( [@v] ) )
+			VAR WhCount = COUNTROWS ( Tbl )
+			VAR WhTotal = CALCULATE ( DISTINCTCOUNT ( 'smart_inventory dim_warehouse'[warehouse_id] ), ALL ( 'smart_inventory dim_warehouse' ) )
+			VAR Pick = TOPN ( 1, Tbl, [@v], DESC )
+			VAR Nm = MAXX ( Pick, 'smart_inventory dim_warehouse'[warehouse_id] )
+			VAR Val = MAXX ( Pick, [@v] )
+			VAR ScopeText = IF ( WhCount < WhTotal, " (among " & WhCount & " selected warehouses)", "" )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        WhCount = 0, BLANK (),
+			        WhCount = 1, Nm & " is the only warehouse in the current selection, so no cross-warehouse comparison applies",
+			        Nm & " leads sales with " & FORMAT ( DIVIDE ( Val, CALCULATE ( [Total Sales Value], ALLSELECTED ( 'smart_inventory dim_warehouse' ) ) ), "0.0%" ) & " of total sales value" & ScopeText
+			    )
+		displayFolder: 6 Insights
+		lineageTag: 49b7bd94-e6c1-4c75-af85-52785462e72c
+
+	/// Dynamic text: warehouse with the highest share of records at or below reorder point.
+	measure 'Insight: Highest Reorder Risk' =
+			VAR Tbl = FILTER ( ADDCOLUMNS ( ALLSELECTED ( 'smart_inventory dim_warehouse'[warehouse_id] ), "@v", [Reorder Risk Rate] ), NOT ISBLANK ( [@v] ) )
+			VAR WhCount = COUNTROWS ( Tbl )
+			VAR WhTotal = CALCULATE ( DISTINCTCOUNT ( 'smart_inventory dim_warehouse'[warehouse_id] ), ALL ( 'smart_inventory dim_warehouse' ) )
+			VAR Pick = TOPN ( 1, Tbl, [@v], DESC )
+			VAR Nm = MAXX ( Pick, 'smart_inventory dim_warehouse'[warehouse_id] )
+			VAR Val = MAXX ( Pick, [@v] )
+			VAR ScopeText = IF ( WhCount < WhTotal, " (among " & WhCount & " selected warehouses)", "" )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        WhCount = 0, BLANK (),
+			        WhCount = 1, Nm & " is the only warehouse in the current selection (reorder-risk rate " & FORMAT ( Val, "0.0%" ) & "), so no cross-warehouse comparison applies",
+			        Nm & " has the highest reorder-risk rate: " & FORMAT ( Val, "0.0%" ) & " of SKU-day records at or below reorder point" & ScopeText
+			    )
+		displayFolder: 6 Insights
+		lineageTag: a9d21514-971a-417e-a835-41d93c5cfaec
+
+	/// Dynamic text: warehouse with the lowest gross margin percentage.
+	measure 'Insight: Lowest Gross Margin' =
+			VAR Tbl = FILTER ( ADDCOLUMNS ( ALLSELECTED ( 'smart_inventory dim_warehouse'[warehouse_id] ), "@v", [Gross Margin %] ), NOT ISBLANK ( [@v] ) )
+			VAR WhCount = COUNTROWS ( Tbl )
+			VAR WhTotal = CALCULATE ( DISTINCTCOUNT ( 'smart_inventory dim_warehouse'[warehouse_id] ), ALL ( 'smart_inventory dim_warehouse' ) )
+			VAR Pick = TOPN ( 1, Tbl, [@v], ASC )
+			VAR Nm = MAXX ( Pick, 'smart_inventory dim_warehouse'[warehouse_id] )
+			VAR Val = MAXX ( Pick, [@v] )
+			VAR ScopeText = IF ( WhCount < WhTotal, " (among " & WhCount & " selected warehouses)", "" )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        WhCount = 0, BLANK (),
+			        WhCount = 1, Nm & " is the only warehouse in the current selection (gross margin " & FORMAT ( Val, "0.0%" ) & "), so no cross-warehouse comparison applies",
+			        Nm & " has the lowest gross margin: " & FORMAT ( Val, "0.0%" ) & ScopeText
+			    )
+		displayFolder: 6 Insights
+		lineageTag: 18ce01c9-c56d-489d-b001-960998ab6df7
+
+	/// Dynamic text: latest-snapshot reorder risk summary.
+	measure 'Insight: Current Risk Position' =
+			VAR AtRisk = [Current At-Risk Positions]
+			VAR Pos = [Current Positions]
+			RETURN
+			    IF (
+			        Pos > 0,
+			        FORMAT ( AtRisk, "#,0" ) & " of " & FORMAT ( Pos, "#,0" ) & " SKU-warehouse positions ("
+			            & FORMAT ( DIVIDE ( AtRisk, Pos ), "0.0%" ) & ") are at or below reorder point as of "
+			            & FORMAT ( [Latest Snapshot Date], "dd mmm yyyy" )
+			    )
+		displayFolder: 6 Insights
+		lineageTag: 1f0d8cb3-2a93-4fe7-8e1a-b68e6f71e9fb
+
+	/// Font colour paired with Risk Color so risk-class cells stay readable.
+	measure 'Risk Font Color' =
+			VAR Cls = COALESCE ( SELECTEDVALUE ( 'Risk Class'[Risk Class] ), [Risk Class (Latest)] )
+			RETURN
+			    IF ( Cls = "Critical", "#FFFFFF", "#142B4A" )
+		displayFolder: 2 Risk
+		lineageTag: 5d0f6c2e-8b41-4a7e-9c35-2e1a7b94d6f3
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0382f34e-593d-45cb-ad10-be0aeabee7d8
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 79fee73a-d00a-4223-8eac-5ca9608b95d2
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b892d8f-b174-4c18-a47e-18d9a4bb7b39
+		summarizeBy: sum
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: bd122c91-6a25-415f-8948-4b7101ba7e86
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 6542065f-37f2-47b4-8325-b8c87bb5f1ba
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 37622e6b-4c54-453a-9f84-65aab81f0576
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c91d5ea-c5c8-4ca9-b062-2b6bf1281fd9
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_number
+		dataType: int64
+		formatString: 0
+		lineageTag: d34fc345-5fd7-4124-a490-27c58cb4da23
+		summarizeBy: sum
+		sourceColumn: week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 6810a18b-918f-46db-be65-3338e829b71d
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 15850461-ab69-48a9-805d-0371505f22da
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'smart_inventory dim_date' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "smart_inventory", [ReturnSingleDatabase=true]),
+				    smart_inventory_dim_date = Source{[Schema="smart_inventory",Item="dim_date"]}[Data]
+				in
+				    smart_inventory_dim_date
+
+	annotation PBI_ResultType = Table
+

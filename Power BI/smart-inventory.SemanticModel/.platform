@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "smart-inventory"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "26c4b099-e8c2-498f-8058-dab0c6610789"
+  }
+}

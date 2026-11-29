@@ -1,0 +1,168 @@
+table 'smart_inventory fact_inventory_daily'
+	lineageTag: 4aba56e4-ac6b-48cb-a490-4fb9e40be6c0
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: dfb9fc85-6fe2-4ab7-a593-8f74b3bac2b7
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d6c7cfc-1118-4726-9263-4fb7330c7448
+		summarizeBy: none
+		sourceColumn: sku_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 01c5dae0-54f6-462e-9a42-82386b7f9fe2
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a64c3cca-58ad-4be5-8574-607bfec0ae3e
+		summarizeBy: none
+		sourceColumn: supplier_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: b4f54ac1-e9ad-4b48-8348-f0b10f3b311a
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column units_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 55bfb62c-ab44-4b26-b277-2f97bfe2d1ae
+		summarizeBy: sum
+		sourceColumn: units_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column inventory_level
+		dataType: int64
+		formatString: 0
+		lineageTag: b6072e5d-9cf6-451c-a860-f4d989aecab4
+		summarizeBy: sum
+		sourceColumn: inventory_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column supplier_lead_time_days
+		dataType: int64
+		formatString: 0
+		lineageTag: f355f552-73cd-4740-9785-1ec1efa4d355
+		summarizeBy: sum
+		sourceColumn: supplier_lead_time_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column reorder_point
+		dataType: int64
+		formatString: 0
+		lineageTag: b6cb2428-7dd7-4cc4-9e33-41ef453c2e07
+		summarizeBy: sum
+		sourceColumn: reorder_point
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 5608be22-79a0-43eb-b382-2cc06f8381b9
+		summarizeBy: sum
+		sourceColumn: order_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: double
+		lineageTag: 04fb0787-552c-4754-ad30-dda8512dfbd5
+		summarizeBy: sum
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_price
+		dataType: double
+		lineageTag: d0e2699c-30b0-43f7-9312-87d87fcd9eca
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column promotion_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 47735012-e260-4711-afd2-e9d85db1ce87
+		summarizeBy: sum
+		sourceColumn: promotion_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: cef172c5-277a-4768-8f8b-337b64296a20
+		summarizeBy: sum
+		sourceColumn: stockout_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column demand_forecast
+		dataType: double
+		lineageTag: 39c7ba08-127b-466b-b31a-fdde8929d8ea
+		summarizeBy: sum
+		sourceColumn: demand_forecast
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Analytical risk class (not a source field). Critical: inventory <= reorder point AND days of supply < supplier lead time. High: inventory <= reorder point. Medium: inventory <= 1.25 x reorder point. Healthy: otherwise.
+	column risk_class =
+			VAR Inv = 'smart_inventory fact_inventory_daily'[inventory_level]
+			VAR Rop = 'smart_inventory fact_inventory_daily'[reorder_point]
+			VAR Fc = 'smart_inventory fact_inventory_daily'[demand_forecast]
+			VAR LT = 'smart_inventory fact_inventory_daily'[supplier_lead_time_days]
+			VAR DoS = IF ( Fc > 0, DIVIDE ( Inv, Fc ) )
+			RETURN
+			    IF (
+			        Inv <= Rop,
+			        IF ( NOT ISBLANK ( DoS ) && DoS < LT, "Critical", "High" ),
+			        IF ( Inv <= Rop * 1.25, "Medium", "Healthy" )
+			    )
+		dataType: string
+		lineageTag: 81c19da2-b6e3-4c55-8760-ae9063465896
+		summarizeBy: none
+
+	partition 'smart_inventory fact_inventory_daily' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "smart_inventory", [ReturnSingleDatabase=true]),
+				    smart_inventory_fact_inventory_daily = Source{[Schema="smart_inventory",Item="fact_inventory_daily"]}[Data]
+				in
+				    smart_inventory_fact_inventory_daily
+
+	annotation PBI_ResultType = Table
+

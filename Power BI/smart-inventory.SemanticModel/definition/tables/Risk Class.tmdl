@@ -1,0 +1,21 @@
+table 'Risk Class'
+	lineageTag: 6eba6473-9463-4dba-a9ba-e4b24e3aad20
+
+	column 'Risk Class'
+		dataType: string
+		lineageTag: 7011ad46-a57c-4c44-a24d-d97f3d0fddf1
+		summarizeBy: none
+		sourceColumn: [Risk Class]
+		sortByColumn: 'Risk Order'
+
+	column 'Risk Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: 019c8514-c33d-435e-bf76-c16ee7afcc81
+		summarizeBy: none
+		sourceColumn: [Risk Order]
+
+	partition 'Risk Class' = calculated
+		mode: import
+		source = DATATABLE ( "Risk Class", STRING, "Risk Order", INTEGER, { { "Critical", 1 }, { "High", 2 }, { "Medium", 3 }, { "Healthy", 4 } } )
+

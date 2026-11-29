@@ -1,0 +1,886 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "smart_inventory_dim_date.insight_sales_leader": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Insight: Sales Leader"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sales concentration": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.total_inventory_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Total Inventory Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Current Inventory Value": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Inventory Value": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Inventory Value (latest)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Inventory Exposure (latest)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.forecast_mae": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Forecast MAE"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Forecast MAE (units/day)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "MAE": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.total_gross_profit": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Total Gross Profit"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Gross Profit": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Gross Profit": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.insight_lowest_gross_margin": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Insight: Lowest Gross Margin"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Margin watch": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.total_sales_value": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Total Sales Value"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Sales Value": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Sales": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Sales Value": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.latest_snapshot_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Latest Snapshot Date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Inventory snapshot date": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.reorder_risk_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Reorder Risk Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reorder Risk Rate (period)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Risk Rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.gross_margin_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Gross Margin %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gross Margin %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Margin %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.insight_current_risk_position": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Insight: Current Risk Position"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Latest inventory position": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.insight_highest_reorder_risk": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Insight: Highest Reorder Risk"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reorder risk (period)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.current_inventory_units": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Current Inventory Units"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Current Inventory Units": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Inventory Level": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.days_of_supply": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Days of Supply"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Days of Supply (latest)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Days of Supply": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.inventory_turnover": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Inventory Turnover"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Inventory Turnover (period)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.skus_at_reorder_risk_latest": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "SKUs at Reorder Risk (Latest)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "SKUs at Reorder Risk (of 50)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.reorder_point_latest": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Reorder Point (Latest)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reorder Point": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.forecast_demand_latest": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Forecast Demand (Latest)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Demand Forecast": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.risk_class_latest": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Risk Class (Latest)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Risk Classification": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.current_reorder_risk_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Current Reorder Risk Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reorder Risk Rate (latest)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.month_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "month_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.sales_growth__mom": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Sales Growth % (MoM)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sales MoM": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.gross_profit_growth__mom": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Gross Profit Growth % (MoM)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "GP MoM": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.inventory_value_period_end": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Inventory Value (Period End)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Month-end Inv.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.inventory_value_change__mom": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Inventory Value Change % (MoM)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Inv. MoM": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.forecast_accuracy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Forecast Accuracy"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Forecast Accuracy (volume-weighted)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Accuracy": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.forecast_rmse": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Forecast RMSE"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "RMSE": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.forecast_bias_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Forecast Bias %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bias %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.total_units_sold": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Total Units Sold"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Units Sold": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.sku_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "SKU Count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "SKUs Covered": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "SKU Count": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.avg_lead_time_days": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Avg Lead Time (Days)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Avg Lead Time (days)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Avg Supplier Lead Time (days)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.total_reorder_risk_records": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Total Reorder Risk Records"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reorder Risk Records": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_date.supplier_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_date",
+			          "ConceptualProperty": "Supplier Count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total Suppliers": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_sku.sku_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_sku",
+			          "ConceptualProperty": "sku_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "SKU": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_warehouse.warehouse_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_warehouse",
+			          "ConceptualProperty": "warehouse_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Warehouse": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "smart_inventory_dim_supplier.supplier_id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "smart_inventory dim_supplier",
+			          "ConceptualProperty": "supplier_id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Supplier": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

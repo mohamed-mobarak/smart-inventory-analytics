@@ -1,0 +1,10 @@
+﻿venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+*.log
+data/raw/
+data/processed/
+
+Power BI/_backup_original/
