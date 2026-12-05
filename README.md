@@ -196,6 +196,20 @@ This project demonstrates practical skills in:
 - Business KPI development
 - End-to-end analytics project delivery
 
+## Dashboard Preview
+
+### Executive Overview
+![Executive Overview](Power%20BI/screenshots/Executive%20Overview.png)
+
+### Inventory Health & Risk
+![Inventory Health & Risk](Power%20BI/screenshots/Inventory%20Health%20%26%20Risk.png)
+
+### Warehouse Performance
+![Warehouse Performance](Power%20BI/screenshots/Warehouse%20Performance.png)
+
+### Procurement & Suppliers
+![Procurement & Suppliers](Power%20BI/screenshots/Procurement%20%26%20Suppliers%20Performance.png)
+
 ---
 
 **Built by Mohamed Mobarak**
