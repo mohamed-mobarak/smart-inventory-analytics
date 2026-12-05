@@ -208,7 +208,7 @@ This project demonstrates practical skills in:
 ![Warehouse Performance](Power%20BI/screenshots/Warehouse%20Performance.png)
 
 ### Procurement & Suppliers
-![Procurement & Suppliers](Power%20BI/screenshots/Procurement%20%26%20Suppliers%20Performance.png)
+![Procurement & Suppliers](Power%20BI/screenshots/procurement-suppliers.png)
 
 ---
 
