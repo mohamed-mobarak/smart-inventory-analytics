@@ -4,7 +4,8 @@ __pycache__/
 *.py[cod]
 .env
 *.log
-data/raw/
+data/raw/*
+!data/raw/supply_chain_dataset1.csv
 data/processed/
 
 Power BI/_backup_original/
